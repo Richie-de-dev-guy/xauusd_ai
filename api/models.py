@@ -1,16 +1,12 @@
 """
-SQLAlchemy ORM models.
-
-Designed multi-tenant from day one — every table carries a user_id.
-Phase 1 only creates one user, but the schema never needs migration
-when the platform adds more.
+SQLAlchemy ORM models — SMC Implementation.
 """
 
 import uuid
 from datetime import datetime
 from sqlalchemy import (
     String, Float, Boolean, DateTime, Integer,
-    ForeignKey, Text, Enum as SAEnum
+    ForeignKey, Text
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from api.database import Base
@@ -52,9 +48,9 @@ class Trade(Base):
     ticket: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
     symbol: Mapped[str] = mapped_column(String(20), nullable=False)
 
-    # Signal context
+    # Signal context (SMC)
     direction: Mapped[str] = mapped_column(String(4), nullable=False)      # BUY / SELL
-    signal_type: Mapped[str] = mapped_column(String(32), nullable=True)    # EMA Crossover / Pullback Entry
+    signal_type: Mapped[str] = mapped_column(String(32), nullable=True)    # BOS / CHoCH / OB Tap
     h4_bias: Mapped[str] = mapped_column(String(8), nullable=True)         # BULLISH / BEARISH / NEUTRAL
     session: Mapped[str] = mapped_column(String(12), nullable=True)        # London / New York
     news_active: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -64,7 +60,6 @@ class Trade(Base):
     sl: Mapped[float] = mapped_column(Float, nullable=False)
     tp: Mapped[float] = mapped_column(Float, nullable=False)
     volume: Mapped[float] = mapped_column(Float, nullable=False)
-    atr_at_entry: Mapped[float] = mapped_column(Float, nullable=True)
     open_time: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow)
 
     # Exit (null while trade is open)
@@ -127,7 +122,6 @@ class Subscriber(Base):
 
 # ---------------------------------------------------------------------------
 # SignalQueueItem — one pending signal per Plan 2 subscriber
-# Each EA subscriber polls and acknowledges their own row independently.
 # ---------------------------------------------------------------------------
 
 class SignalQueueItem(Base):
@@ -138,15 +132,14 @@ class SignalQueueItem(Base):
         Integer, ForeignKey("subscribers.id"), nullable=False, index=True
     )
 
-    # Signal payload — everything the EA needs to place the trade
+    # Signal payload (SMC)
     signal: Mapped[str] = mapped_column(String(4), nullable=False)      # BUY / SELL
     signal_type: Mapped[str] = mapped_column(String(32), nullable=True)
     symbol: Mapped[str] = mapped_column(String(20), nullable=False, default="XAUUSDm")
     entry_price: Mapped[float] = mapped_column(Float, nullable=False)
     sl: Mapped[float] = mapped_column(Float, nullable=False)
     tp: Mapped[float] = mapped_column(Float, nullable=False)
-    atr: Mapped[float] = mapped_column(Float, nullable=True)
-    lot_size: Mapped[float] = mapped_column(Float, nullable=True)       # advisory — EA recalculates
+    lot_size: Mapped[float] = mapped_column(Float, nullable=True)
     htf_bias: Mapped[str] = mapped_column(String(8), nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
@@ -167,7 +160,7 @@ class BotStateDB(Base):
         String(36), ForeignKey("users.id"), nullable=False, unique=True
     )
 
-    # Emergency kill switch — persisted so restart doesn't auto-resume
+    # Emergency kill switch
     is_halted: Mapped[bool] = mapped_column(Boolean, default=False)
     halt_reason: Mapped[str] = mapped_column(String(64), nullable=True)
     halted_at: Mapped[datetime] = mapped_column(DateTime, nullable=True)

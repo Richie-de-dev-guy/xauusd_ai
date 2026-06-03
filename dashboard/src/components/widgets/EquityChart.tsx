@@ -19,7 +19,9 @@ export function EquityChart({ initialData = [] }: Props) {
   const [data, setData] = useState<EquityPoint[]>(initialData)
 
   useEffect(() => {
-    api.getEquity(period).then((d) => setData(d as EquityPoint[]))
+    api.getEquity(period)
+      .then((d) => setData(d as EquityPoint[]))
+      .catch(() => setData([]))
   }, [period])
 
   useEffect(() => {

@@ -1,10 +1,8 @@
 """
-Positions router — Step 4: Open Position Cards.
-
-GET /api/positions          All open positions with enriched metrics
-GET /api/positions/{ticket} Single position by MT5 ticket number
+Positions router — SMC implementation.
 """
 
+from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from api.auth import get_current_user
@@ -16,10 +14,10 @@ router = APIRouter(prefix="/api/positions", tags=["positions"])
 
 def _parse_position(raw: dict) -> PositionData:
     """Convert a raw position dict from state into a validated PositionData."""
-    from datetime import datetime
     open_time = raw.get("open_time")
     if isinstance(open_time, str):
         open_time = datetime.fromisoformat(open_time)
+    
     return PositionData(
         ticket=raw["ticket"],
         symbol=raw["symbol"],
@@ -32,7 +30,6 @@ def _parse_position(raw: dict) -> PositionData:
         floating_pnl=raw["floating_pnl"],
         r_multiple=raw["r_multiple"],
         sl_distance=raw["sl_distance"],
-        atr_at_entry=raw["atr_at_entry"],
         tp_progress_pct=raw["tp_progress_pct"],
         hold_duration_seconds=raw["hold_duration_seconds"],
         signal_type=raw.get("signal_type"),

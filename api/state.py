@@ -1,13 +1,5 @@
 """
 Shared in-memory bot state.
-
-This is the single source of truth that the bot runner writes to
-and every API endpoint reads from. It is fast (pure memory reads)
-so no MT5 call is needed on every HTTP request.
-
-Thread-safety: the bot runner runs in asyncio tasks but calls MT5
-via run_in_executor (threads). SharedBotState uses a threading.Lock
-so both async and threaded writers are safe.
 """
 
 from __future__ import annotations
@@ -23,7 +15,6 @@ class _State:
     mt5_connected: bool = False
 
     # ── Bot status ────────────────────────────────────────────────────────────
-    # INITIALIZING / RUNNING / HALTED / PAUSED_DRAWDOWN / PAUSED_NEWS / PAUSED_SESSION / DISCONNECTED
     status: str = "INITIALIZING"
     is_halted: bool = False
     halt_reason: Optional[str] = None
@@ -31,22 +22,19 @@ class _State:
 
     # ── Signal ────────────────────────────────────────────────────────────────
     signal: str = "HOLD"
-    signal_type: Optional[str] = None  # EMA Crossover / Pullback Entry / Filtered by H4 Bias
+    signal_type: Optional[str] = None
     signal_time: Optional[datetime] = None
-    signal_history: List[Dict] = field(default_factory=list)  # last 10, newest first
+    signal_history: List[Dict] = field(default_factory=list)
 
-    # ── Indicators (H1 / entry timeframe) ────────────────────────────────────
-    ema_fast: float = 0.0
-    ema_slow: float = 0.0
-    ema_gap: float = 0.0
+    # ── SMC Indicators ───────────────────────────────────────────────────────
+    structure: Optional[str] = None
+    order_block: bool = False
+    fvg: bool = False
+    liquidity_sweep: bool = False
     rsi: float = 0.0
-    atr: float = 0.0
 
     # ── H4 trend filter ───────────────────────────────────────────────────────
     htf_bias: str = "NEUTRAL"
-    h4_ema_fast: float = 0.0
-    h4_ema_slow: float = 0.0
-    h4_ema_gap: float = 0.0
 
     # ── Live price ────────────────────────────────────────────────────────────
     bid: float = 0.0
@@ -67,7 +55,6 @@ class _State:
     daily_drawdown_pct: float = 0.0
 
     # ── Open positions ────────────────────────────────────────────────────────
-    # Each item is a dict matching PositionData schema
     positions: List[Dict] = field(default_factory=list)
 
     # ── Lot sizing ────────────────────────────────────────────────────────────
@@ -90,16 +77,11 @@ class _State:
 
 
 class SharedBotState:
-    """Thread-safe wrapper — single global instance shared by bot runner and API."""
-
     def __init__(self):
         self._data = _State()
         self._lock = threading.Lock()
 
-    # ── Read ──────────────────────────────────────────────────────────────────
-
     def snapshot(self) -> _State:
-        """Return a shallow copy of current state (safe to read without holding the lock)."""
         with self._lock:
             import copy
             return copy.copy(self._data)
@@ -108,8 +90,6 @@ class SharedBotState:
         with self._lock:
             return getattr(self._data, key, default)
 
-    # ── Write ─────────────────────────────────────────────────────────────────
-
     def update(self, **kwargs):
         with self._lock:
             for key, value in kwargs.items():
@@ -117,15 +97,11 @@ class SharedBotState:
                     setattr(self._data, key, value)
 
     def push_signal_history(self, signal: str, signal_type: Optional[str], ts: datetime):
-        """Prepend a new signal to history; keep the last 10."""
         with self._lock:
             entry = {"signal": signal, "signal_type": signal_type, "timestamp": ts.isoformat()}
             self._data.signal_history = [entry] + self._data.signal_history[:9]
 
-    # ── Serialise ─────────────────────────────────────────────────────────────
-
     def to_dict(self) -> Dict[str, Any]:
-        """JSON-safe dictionary for WebSocket broadcasting."""
         with self._lock:
             d: Dict[str, Any] = {}
             for key, value in self._data.__dict__.items():
@@ -137,9 +113,5 @@ class SharedBotState:
                     d[key] = value
             return d
 
-
-# ── Global singleton ──────────────────────────────────────────────────────────
 bot_state = SharedBotState()
-
-# Alias to match the name expected by the API routers
 shared_state = bot_state

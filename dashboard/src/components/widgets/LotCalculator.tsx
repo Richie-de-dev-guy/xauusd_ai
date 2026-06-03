@@ -19,6 +19,7 @@ function Row({ label, value, highlight }: { label: string; value: string; highli
 
 export function LotCalculator({ live }: Props) {
   const [riskPct, setRiskPct] = useState<string>("")
+  const [slDist, setSlDist] = useState<string>("")
   const [result, setResult] = useState<LotCalcData | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -29,6 +30,7 @@ export function LotCalculator({ live }: Props) {
     try {
       const res = await api.calculateLot({
         risk_pct: riskPct ? parseFloat(riskPct) : null,
+        sl_distance: slDist ? parseFloat(slDist) : null,
       }) as LotCalcData
       setResult(res)
     } catch { /* ignore */ }
@@ -40,13 +42,13 @@ export function LotCalculator({ live }: Props) {
       <CardHeader className="pb-2">
         <CardTitle className="text-sm font-medium text-zinc-400 uppercase tracking-wider flex items-center gap-2">
           <Calculator className="w-3.5 h-3.5" />
-          Lot Size Calculator
+          SMC Lot Calculator
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* What-if input */}
-        <div className="flex gap-2">
-          <div className="flex-1">
+        {/* What-if inputs */}
+        <div className="grid grid-cols-2 gap-2">
+          <div>
             <label className="text-[10px] text-zinc-500 uppercase tracking-wide block mb-1">Risk %</label>
             <input
               type="number"
@@ -59,27 +61,36 @@ export function LotCalculator({ live }: Props) {
               className="w-full bg-zinc-800 border border-zinc-700 rounded px-2 py-1.5 text-sm focus:outline-none focus:border-zinc-500 text-white placeholder-zinc-600"
             />
           </div>
-          <div className="flex items-end">
-            <Button
-              size="sm"
-              variant="outline"
-              className="border-zinc-700 text-zinc-300 hover:bg-zinc-800"
-              onClick={handleCalculate}
-              disabled={loading}
-            >
-              Calc
-            </Button>
+          <div>
+            <label className="text-[10px] text-zinc-500 uppercase tracking-wide block mb-1">SL Dist</label>
+            <input
+              type="number"
+              min="0.1"
+              step="0.1"
+              placeholder={live ? String(live.sl_distance) : "1.5"}
+              value={slDist}
+              onChange={(e) => { setSlDist(e.target.value); setResult(null) }}
+              className="w-full bg-zinc-800 border border-zinc-700 rounded px-2 py-1.5 text-sm focus:outline-none focus:border-zinc-500 text-white placeholder-zinc-600"
+            />
           </div>
         </div>
+        <Button
+          size="sm"
+          variant="outline"
+          className="w-full border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+          onClick={handleCalculate}
+          disabled={loading}
+        >
+          Recalculate
+        </Button>
 
         {d ? (
           <div>
             <Row label="Balance"       value={`$${d.balance.toLocaleString("en-US", { minimumFractionDigits: 2 })}`} />
             <Row label="Risk Amount"   value={`$${d.risk_amount.toFixed(2)}`} />
-            <Row label="ATR"           value={d.atr.toFixed(2)} />
             <Row label="Spread"        value={d.spread.toFixed(5)} />
-            <Row label="SL Distance"   value={d.sl_distance.toFixed(2)} />
-            <Row label="Contract Size" value={`${d.contract_size}`} />
+            <Row label="Total SL"      value={d.sl_distance.toFixed(2)} />
+            <Row label="Contract"      value={`${d.contract_size}`} />
             <Row label="Raw Lot"       value={d.calculated_lot.toFixed(4)} />
             <Row label="Rounded Lot"   value={`${d.rounded_lot}`} highlight />
           </div>

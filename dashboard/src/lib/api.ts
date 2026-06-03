@@ -15,11 +15,33 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
       ...init.headers,
     },
   })
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: res.statusText }))
-    throw new Error(err.detail ?? "Request failed")
+
+  const text = await res.text()
+  let body: unknown = null
+
+  if (text) {
+    try {
+      body = JSON.parse(text)
+    } catch {
+      body = { detail: text }
+    }
   }
-  return res.json()
+
+  if (res.status === 401) {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("sentinel_token")
+      if (window.location.pathname !== "/login") {
+        window.location.assign("/login")
+      }
+    }
+    throw new Error(body?.detail ?? "Invalid or expired token")
+  }
+
+  if (!res.ok) {
+    throw new Error(body?.detail ?? res.statusText ?? "Request failed")
+  }
+
+  return body as T
 }
 
 export const api = {

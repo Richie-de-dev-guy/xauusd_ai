@@ -1,11 +1,11 @@
 export interface SignalData {
   signal: "BUY" | "SELL" | "HOLD"
   signal_type: string | null
-  ema_fast: number
-  ema_slow: number
-  ema_gap: number
+  structure: string | null
+  order_block: boolean
+  fvg: boolean
+  liquidity_sweep: boolean
   rsi: number
-  atr: number
   htf_bias: "BULLISH" | "BEARISH" | "NEUTRAL"
   timestamp: string | null
   history: SignalHistoryItem[]
@@ -19,9 +19,6 @@ export interface SignalHistoryItem {
 
 export interface HTFBiasData {
   bias: "BULLISH" | "BEARISH" | "NEUTRAL"
-  ema_fast: number
-  ema_slow: number
-  ema_gap: number
   last_updated: string | null
 }
 
@@ -47,7 +44,6 @@ export interface PositionData {
   floating_pnl: number
   r_multiple: number
   sl_distance: number
-  atr_at_entry: number
   tp_progress_pct: number
   hold_duration_seconds: number
   signal_type: string | null
@@ -85,7 +81,6 @@ export interface LotCalcData {
   balance: number
   risk_pct: number
   risk_amount: number
-  atr: number
   spread: number
   sl_distance: number
   contract_size: number

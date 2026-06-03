@@ -20,7 +20,6 @@ interface Trade {
   tp: number
   exit_price: number | null
   volume: number
-  atr_at_entry: number | null
   open_time: string
   close_time: string | null
   outcome: string | null

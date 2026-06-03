@@ -5,222 +5,133 @@ from logger import setup_logger
 
 logger = setup_logger()
 
+PIP_SIZE = 0.10  # 1 pip on XAUUSD = $0.10
 
-class TradingStrategy:
+class SMCStrategy:
     """
-    XAUUSD Trading Strategy
-    -----------------------
-    Trend-following strategy using:
-    - EMA crossover (fast/slow) for trend direction
-    - RSI for momentum confirmation and filtering
-    - ATR for dynamic stop-loss placement
-
-    Entry Rules:
-    - BUY:  Fast EMA crosses above Slow EMA + RSI < overbought level
-    - SELL: Fast EMA crosses below Slow EMA + RSI > oversold level
-
-    Exit Rules:
-    - Stop Loss: Based on ATR (1.5x ATR from entry)
-    - Take Profit: Based on risk-to-reward ratio
+    XAUUSD Smart Money Concepts (SMC) Strategy
+    -----------------------------------------
+    Logic: Bias + Sweep + CHoCH + OB/FVG Mitigation.
     """
 
-    def __init__(self, fast_ema, slow_ema, rsi_period, rsi_overbought, rsi_oversold, atr_period):
-        self.fast_ema = fast_ema
-        self.slow_ema = slow_ema
-        self.rsi_period = rsi_period
-        self.rsi_overbought = rsi_overbought
-        self.rsi_oversold = rsi_oversold
-        self.atr_period = atr_period
+    def __init__(self, ob_lookback=20, fvg_min_size=0.5, session_start_utc=7.0, session_end_utc=21.0, 
+                 sl_pips=15, tp_pips=25, max_spread_pips=6):
+        self.ob_lookback = ob_lookback
+        self.fvg_min_size = fvg_min_size
+        self.session_start_utc = session_start_utc
+        self.session_end_utc = session_end_utc
+        self.sl_pips = sl_pips
+        self.tp_pips = tp_pips
+        self.max_spread_pips = max_spread_pips
         self.last_signal = "HOLD"
 
-    def is_tradeable_session(self):
-        """Return True during London and New York sessions (07:00–22:00 UTC).
-        Skips the Asian low-liquidity window where EMA crossovers on Gold produce more noise."""
-        hour = datetime.now(timezone.utc).hour
-        return 7 <= hour < 22
+    def is_tradeable_session_now(self):
+        now = datetime.now(timezone.utc)
+        h = now.hour + now.minute / 60.0
+        return self.session_start_utc <= h < self.session_end_utc
 
-    def calculate_ema(self, series, period):
-        """Calculate Exponential Moving Average."""
-        return series.ewm(span=period, adjust=False).mean()
+    def is_tradeable_session_at(self, ts):
+        if pd.isna(ts): return False
+        ts = pd.Timestamp(ts)
+        if ts.tzinfo is None: ts = ts.tz_localize("UTC")
+        h = ts.hour + ts.minute / 60.0
+        return self.session_start_utc <= h < self.session_end_utc
 
-    def calculate_rsi(self, series, period):
-        """Calculate Relative Strength Index."""
-        delta = series.diff()
-        gain = delta.where(delta > 0, 0.0)
-        loss = -delta.where(delta < 0, 0.0)
-        avg_gain = gain.rolling(window=period, min_periods=period).mean()
-        avg_loss = loss.rolling(window=period, min_periods=period).mean()
-
-        # Use exponential smoothing after the first SMA
-        for i in range(period, len(series)):
-            avg_gain.iloc[i] = (avg_gain.iloc[i - 1] * (period - 1) + gain.iloc[i]) / period
-            avg_loss.iloc[i] = (avg_loss.iloc[i - 1] * (period - 1) + loss.iloc[i]) / period
-
-        rs = avg_gain / avg_loss
-        rsi = 100 - (100 / (1 + rs))
-        return rsi
-
-    def calculate_atr(self, df, period):
-        """Calculate Average True Range."""
-        high = df["high"]
-        low = df["low"]
-        close = df["close"]
-
-        tr1 = high - low
-        tr2 = abs(high - close.shift(1))
-        tr3 = abs(low - close.shift(1))
-
-        true_range = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
-        # Wilder's smoothing: alpha = 1/period (equivalent to com = period - 1)
-        atr = true_range.ewm(com=period - 1, min_periods=period, adjust=False).mean()
-        return atr
-
-    def add_indicators(self, df):
-        """Add all technical indicators to the dataframe."""
+    def identify_market_structure(self, df):
         df = df.copy()
-        df["ema_fast"] = self.calculate_ema(df["close"], self.fast_ema)
-        df["ema_slow"] = self.calculate_ema(df["close"], self.slow_ema)
-        df["rsi"] = self.calculate_rsi(df["close"], self.rsi_period)
-        df["atr"] = self.calculate_atr(df, self.atr_period)
-
-        # EMA crossover detection
-        df["ema_cross_up"] = (df["ema_fast"] > df["ema_slow"]) & (df["ema_fast"].shift(1) <= df["ema_slow"].shift(1))
-        df["ema_cross_down"] = (df["ema_fast"] < df["ema_slow"]) & (df["ema_fast"].shift(1) >= df["ema_slow"].shift(1))
-
+        df['structure'] = None
+        if len(df) < 2: return df
+        last_high = df['high'].iloc[0]
+        last_low = df['low'].iloc[0]
+        trend = "NEUTRAL"
+        for i in range(1, len(df)):
+            if df['high'].iloc[i] > last_high:
+                df.at[df.index[i], 'structure'] = "CHoCH_UP" if trend == "BEARISH" else "BOS_UP"
+                last_high = df['high'].iloc[i]
+                trend = "BULLISH"
+            if df['low'].iloc[i] < last_low:
+                df.at[df.index[i], 'structure'] = "CHoCH_DOWN" if trend == "BULLISH" else "BOS_DOWN"
+                last_low = df['low'].iloc[i]
+                trend = "BEARISH"
         return df
 
-    def check_htf_trend(self, df_h4):
-        """
-        Determine the H4 trend direction using the same EMA pair.
+    def identify_fvg(self, df):
+        df = df.copy()
+        df['fvg_up'] = (df['low'].shift(-1) > df['high'].shift(1)) & (df['low'].shift(-1) - df['high'].shift(1) > self.fvg_min_size)
+        df['fvg_down'] = (df['high'].shift(-1) < df['low'].shift(1)) & (df['low'].shift(1) - df['high'].shift(-1) > self.fvg_min_size)
+        return df
 
-        Returns (bias, fast_ema_value, slow_ema_value) where bias is
-        "BULLISH", "BEARISH", or "NEUTRAL".
-        - BULLISH : fast EMA > slow EMA on H4 — only BUY signals pass the filter.
-        - BEARISH : fast EMA < slow EMA on H4 — only SELL signals pass the filter.
-        - NEUTRAL : not enough data; filter is bypassed (no signals blocked).
-        """
-        if df_h4 is None or len(df_h4) < self.slow_ema + 5:
-            logger.warning("H4 trend filter: not enough H4 bars — filter bypassed.")
-            return "NEUTRAL", 0.0, 0.0
+    def identify_order_blocks(self, df):
+        df = self.identify_market_structure(df)
+        df['ob_bullish'] = False
+        df['ob_bearish'] = False
+        for i in range(1, len(df)):
+            if df['structure'].iloc[i] == "BOS_UP":
+                for j in range(i-1, max(0, i-self.ob_lookback), -1):
+                    if df['close'].iloc[j] < df['open'].iloc[j]:
+                        df.at[df.index[j], 'ob_bullish'] = True
+                        break
+            if df['structure'].iloc[i] == "BOS_DOWN":
+                for j in range(i-1, max(0, i-self.ob_lookback), -1):
+                    if df['close'].iloc[j] > df['open'].iloc[j]:
+                        df.at[df.index[j], 'ob_bearish'] = True
+                        break
+        return df
 
-        df = df_h4.copy()
-        df["ema_fast"] = self.calculate_ema(df["close"], self.fast_ema)
-        df["ema_slow"] = self.calculate_ema(df["close"], self.slow_ema)
+    def identify_liquidity_sweeps(self, df):
+        df = df.copy()
+        df['prev_high'] = df['high'].shift(1).rolling(window=10).max()
+        df['prev_low'] = df['low'].shift(1).rolling(window=10).min()
+        df['sweep_up'] = (df['high'] > df['prev_high']) & (df['close'] < df['prev_high'])
+        df['sweep_down'] = (df['low'] < df['prev_low']) & (df['close'] > df['prev_low'])
+        return df
 
-        latest_fast = float(df["ema_fast"].iloc[-1])
-        latest_slow = float(df["ema_slow"].iloc[-1])
+    def add_indicators(self, df):
+        df = self.identify_order_blocks(df)
+        df = self.identify_fvg(df)
+        df = self.identify_liquidity_sweeps(df)
+        return df
 
-        if latest_fast > latest_slow:
-            return "BULLISH", latest_fast, latest_slow
-        elif latest_fast < latest_slow:
-            return "BEARISH", latest_fast, latest_slow
-        return "NEUTRAL", latest_fast, latest_slow
+    def get_htf_bias(self, df_h4):
+        if df_h4 is None or len(df_h4) < 20: return "NEUTRAL"
+        df = self.identify_market_structure(df_h4)
+        structs = df[df['structure'].notnull()]['structure']
+        if structs.empty: return "NEUTRAL"
+        last = structs.iloc[-1]
+        return "BULLISH" if "UP" in last else "BEARISH" if "DOWN" in last else "NEUTRAL"
 
-    def get_signal(self, df, htf_bias="NEUTRAL"):
-        """
-        Analyze the latest data and return a trading signal.
+    def signal_at(self, df, i, htf_bias="NEUTRAL"):
+        if i < 5: return "HOLD"
+        bar = df.iloc[i]
+        if "time" in df.columns and not self.is_tradeable_session_at(bar["time"]): return "HOLD"
+        
+        window = df.iloc[i-5:i+1]
+        latest = window.iloc[-1]
+        if htf_bias == "BULLISH":
+            if latest['sweep_down'] or any("CHoCH_UP" == s for s in window['structure']): return "BUY"
+        elif htf_bias == "BEARISH":
+            if latest['sweep_up'] or any("CHoCH_DOWN" == s for s in window['structure']): return "SELL"
+        return "HOLD"
 
-        Parameters
-        ----------
-        df        : DataFrame of M15 (or H1) OHLCV bars
-        htf_bias  : "BULLISH", "BEARISH", or "NEUTRAL" from check_htf_trend().
-                    When BULLISH, SELL signals are suppressed.
-                    When BEARISH, BUY signals are suppressed.
-
-        Returns: ("BUY" | "SELL" | "HOLD", atr_value)
-        """
-        if not self.is_tradeable_session():
-            logger.info("Outside trading session (07:00–22:00 UTC). Signal: HOLD.")
-            return "HOLD", 0.0
-
-        df = self.add_indicators(df)
-
-        if len(df) < self.slow_ema + 5:
-            logger.warning("Not enough data to generate a signal.")
-            return "HOLD", 0.0
-
-        latest = df.iloc[-1]
-        prev = df.iloc[-2]
-
-        ema_fast = latest["ema_fast"]
-        ema_slow = latest["ema_slow"]
-        rsi = latest["rsi"]
-        atr = latest["atr"]
-        ema_cross_up = latest["ema_cross_up"]
-        ema_cross_down = latest["ema_cross_down"]
-
-        signal = "HOLD"
-
-        # BUY signal: Fast EMA crosses above Slow EMA + RSI not overbought
-        if ema_cross_up and rsi < self.rsi_overbought:
-            signal = "BUY"
-            logger.info(f"BUY signal | EMA Fast: {ema_fast:.2f} > EMA Slow: {ema_slow:.2f} | RSI: {rsi:.2f} | ATR: {atr:.2f}")
-
-        # SELL signal: Fast EMA crosses below Slow EMA + RSI not oversold
-        elif ema_cross_down and rsi > self.rsi_oversold:
-            signal = "SELL"
-            logger.info(f"SELL signal | EMA Fast: {ema_fast:.2f} < EMA Slow: {ema_slow:.2f} | RSI: {rsi:.2f} | ATR: {atr:.2f}")
-
-        # Additional: Strong trend continuation (pullback entry)
-        # Guard with last_signal to prevent firing every tick while conditions persist
-        elif ema_fast > ema_slow and prev["ema_fast"] > prev["ema_slow"]:
-            # Already in uptrend — check for pullback entry
-            if rsi < 40 and rsi > self.rsi_oversold and self.last_signal != "BUY":
-                signal = "BUY"
-                logger.info(f"BUY signal (pullback) | RSI dipped to {rsi:.2f} in uptrend | ATR: {atr:.2f}")
-
-        elif ema_fast < ema_slow and prev["ema_fast"] < prev["ema_slow"]:
-            # Already in downtrend — check for pullback entry
-            if rsi > 60 and rsi < self.rsi_overbought and self.last_signal != "SELL":
-                signal = "SELL"
-                logger.info(f"SELL signal (pullback) | RSI rose to {rsi:.2f} in downtrend | ATR: {atr:.2f}")
-
-        # Apply higher-timeframe trend filter
-        if htf_bias == "BULLISH" and signal == "SELL":
-            logger.info("SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).")
-            signal = "HOLD"
-        elif htf_bias == "BEARISH" and signal == "BUY":
-            logger.info("BUY signal suppressed — H4 trend is BEARISH (counter-trend trade blocked).")
-            signal = "HOLD"
-
-        self.last_signal = signal
-        return signal, atr
-
-    def calculate_sl_tp(self, order_type, entry_price, atr, rr_ratio, spread=0.0):
-        """
-        Calculate Stop Loss and Take Profit based on ATR.
-        SL = 1.5 x ATR from entry (plus spread, which works against the position)
-        TP = RR ratio x SL distance from entry
-        """
-        sl_distance = 1.5 * atr + spread  # spread widens the effective loss distance
-
+    def calculate_sl_tp(self, order_type, entry_price, df, rr_ratio=3.0, spread=0.0):
         if order_type == "BUY":
-            sl = round(entry_price - sl_distance, 2)
-            tp = round(entry_price + (sl_distance * rr_ratio), 2)
-        elif order_type == "SELL":
-            sl = round(entry_price + sl_distance, 2)
-            tp = round(entry_price - (sl_distance * rr_ratio), 2)
+            sl = round(df['low'].tail(10).min() - 0.2, 2)
+            sl_dist = entry_price - sl
+            tp = round(entry_price + (sl_dist * rr_ratio), 2)
         else:
-            sl = 0.0
-            tp = 0.0
-
+            sl = round(df['high'].tail(10).max() + 0.2, 2)
+            sl_dist = sl - entry_price
+            tp = round(entry_price - (sl_dist * rr_ratio), 2)
         return sl, tp
 
     def calculate_position_size(self, balance, risk_percent, sl_distance, symbol_info):
-        """
-        Calculate lot size based on risk percentage and SL distance.
-        Formula: Lot Size = (Balance * Risk%) / (SL in price * Contract Size)
-        """
-        if sl_distance <= 0:
-            return symbol_info["volume_min"]
-
-        contract_size = symbol_info["trade_contract_size"]
+        if sl_distance <= 0: return symbol_info["volume_min"]
         risk_amount = balance * (risk_percent / 100.0)
-        lot_size = risk_amount / (sl_distance * contract_size)
+        lot_size = risk_amount / (sl_distance * symbol_info["trade_contract_size"])
+        step = symbol_info["volume_step"]
+        lot_size = max(symbol_info["volume_min"], round(lot_size / step) * step)
+        return round(min(lot_size, symbol_info["volume_max"]), 2)
 
-        # Round to volume step
-        volume_step = symbol_info["volume_step"]
-        lot_size = max(symbol_info["volume_min"], round(lot_size / volume_step) * volume_step)
-        lot_size = min(lot_size, symbol_info["volume_max"])
-
-        return round(lot_size, 2)
+    def spread_ok(self, bid, ask):
+        spread_pips = (ask - bid) / PIP_SIZE
+        return spread_pips <= self.max_spread_pips

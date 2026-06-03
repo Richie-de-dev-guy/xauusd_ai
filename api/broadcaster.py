@@ -1,14 +1,5 @@
 """
-Signal broadcaster — distributes signals to all active subscribers.
-
-Called by bot_runner after every actionable BUY/SELL signal.
-
-Plan 1 (TELEGRAM):  sends a formatted Telegram message to each subscriber's chat_id.
-Plan 2 (EA):        inserts a SignalQueueItem row that the subscriber's MT5 EA polls.
-Plan BOTH:          does both.
-
-Telegram bot token is read from TELEGRAM_BOT_TOKEN env var.
-If the token is missing, Telegram delivery is skipped silently.
+Signal broadcaster — SMC Implementation.
 """
 
 import os
@@ -37,25 +28,23 @@ def _format_signal_message(
     entry: float,
     sl: float,
     tp: float,
-    atr: float,
     htf_bias: str,
     rr: float,
 ) -> str:
     emoji = _signal_emoji(signal)
     sl_dist = abs(entry - sl)
     return (
-        f"{emoji} <b>AurumEdge Signal — {signal}</b>\n"
+        f"{emoji} <b>AurumEdge SMC Signal — {signal}</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
         f"📌 Symbol:      <code>{symbol}</code>\n"
         f"🎯 Direction:   <b>{signal}</b>\n"
-        f"💡 Type:        {signal_type or 'EMA Crossover'}\n"
+        f"💡 Setup:       {signal_type or 'SMC Structural'}\n"
         f"📈 H4 Bias:     {htf_bias}\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
         f"💰 Entry:       <code>{entry:.2f}</code>\n"
         f"🛑 Stop Loss:   <code>{sl:.2f}</code>  ({sl_dist:.2f} pts)\n"
         f"✅ Take Profit: <code>{tp:.2f}</code>\n"
         f"📊 R:R Ratio:   1 : {rr:.1f}\n"
-        f"📉 ATR:         {atr:.2f}\n"
         f"━━━━━━━━━━━━━━━━━━━━\n"
         f"⏰ {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n"
         f"<i>Not financial advice. Trade at your own risk.</i>"
@@ -86,15 +75,11 @@ async def broadcast_signal(
     entry_price: float,
     sl: float,
     tp: float,
-    atr: float,
     lot_size: float,
     htf_bias: str,
 ) -> dict:
     """
     Distribute a BUY or SELL signal to all active subscribers.
-
-    Returns a summary dict:
-        {"telegram_sent": N, "telegram_failed": N, "queue_inserted": N}
     """
     if signal not in ("BUY", "SELL"):
         return {"telegram_sent": 0, "telegram_failed": 0, "queue_inserted": 0}
@@ -105,7 +90,7 @@ async def broadcast_signal(
 
     message = _format_signal_message(
         signal, signal_type, symbol,
-        entry_price, sl, tp, atr, htf_bias, rr,
+        entry_price, sl, tp, htf_bias, rr,
     )
 
     telegram_sent = 0
@@ -136,7 +121,6 @@ async def broadcast_signal(
                     entry_price=entry_price,
                     sl=sl,
                     tp=tp,
-                    atr=atr,
                     lot_size=lot_size,
                     htf_bias=htf_bias,
                 )
@@ -145,7 +129,6 @@ async def broadcast_signal(
 
         await session.commit()
 
-    # Send Telegram messages concurrently (outside DB session)
     if telegram_tasks:
         results = await asyncio.gather(
             *[_send_telegram(chat_id, msg) for chat_id, msg in telegram_tasks],

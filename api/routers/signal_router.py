@@ -1,25 +1,19 @@
 """
-Signal router — Step 1: Live Signal Feed.
-
-GET  /api/signal        Current signal + indicators + last-10 history
-GET  /api/signal/history  Signal history only (last N, default 10, max 50)
+Signal router — SMC implementation.
 """
 
 from datetime import datetime
-from typing import Optional
-
 from fastapi import APIRouter, Depends, Query
-
+from typing import List
 from api.auth import get_current_user
 from api.schemas import SignalData, SignalHistoryItem
 from api.state import bot_state
 
 router = APIRouter(prefix="/api/signal", tags=["signal"])
 
-
 @router.get("", response_model=SignalData)
 async def get_signal(_: str = Depends(get_current_user)) -> SignalData:
-    """Return the most recent signal and all indicator values."""
+    """Return the most recent signal and all SMC indicator values."""
     s = bot_state.snapshot()
 
     history = [
@@ -34,22 +28,21 @@ async def get_signal(_: str = Depends(get_current_user)) -> SignalData:
     return SignalData(
         signal=s.signal,
         signal_type=s.signal_type,
-        ema_fast=s.ema_fast,
-        ema_slow=s.ema_slow,
-        ema_gap=s.ema_gap,
+        structure=s.structure,
+        order_block=s.order_block,
+        fvg=s.fvg,
+        liquidity_sweep=s.liquidity_sweep,
         rsi=s.rsi,
-        atr=s.atr,
         htf_bias=s.htf_bias,
-        timestamp=s.signal_time,
+        timestamp=s.last_cycle_at,
         history=history,
     )
 
-
-@router.get("/history", response_model=list[SignalHistoryItem])
+@router.get("/history", response_model=List[SignalHistoryItem])
 async def get_signal_history(
     limit: int = Query(default=10, ge=1, le=50),
     _: str = Depends(get_current_user),
-) -> list[SignalHistoryItem]:
+) -> List[SignalHistoryItem]:
     """Return the last N signals (newest first)."""
     s = bot_state.snapshot()
     items = s.signal_history[:limit]

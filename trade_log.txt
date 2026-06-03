@@ -1013,3 +1013,290 @@
 [2026-04-30 10:36:03] INFO - XAUUSD | Bid: 4625.52 | Ask: 4625.83 | Balance: 61235.00 | Equity: 61235.00
 [2026-04-30 10:36:03] INFO - H4 trend bias: BEARISH
 [2026-04-30 10:36:04] INFO - Signal: HOLD — No trade opportunity.
+[2026-05-12 13:17:41] INFO - ============================================================
+[2026-05-12 13:17:41] INFO - XAUUSD Mean Reversion Scalper Starting (M5)...
+[2026-05-12 13:17:41] INFO - ============================================================
+[2026-05-12 13:17:46] INFO - Connected to MT5 | Account: 435666202 | Server: Exness-MT5Trial9 | Balance: 60637.34
+[2026-05-12 13:17:46] INFO - Symbol: XAUUSDm | Timeframe: M5
+[2026-05-12 13:17:46] INFO - SL/TP: 15/25 pips  |  Session: 12.5–17.0 UTC  |  Max spread: 6 pips
+[2026-05-12 13:17:46] INFO - Risk: 1.0% per trade  |  Max open: 2  |  Poll: 60s
+[2026-05-12 13:17:46] INFO - ------------------------------------------------------------
+[2026-05-12 13:17:46] INFO - New day: 2026-05-12 | Starting balance: 60637.34
+[2026-05-12 13:17:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:18:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:18:59] INFO - Connected to MT5 | Account: 435666202 | Server: Exness-MT5Trial9 | Balance: 60637.34
+[2026-05-12 13:19:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:20:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:21:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:22:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:23:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:24:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:25:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:26:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:27:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:28:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:29:46] INFO - Outside NY-overlap session. Waiting.
+[2026-05-12 13:30:20] INFO - Disconnected from MT5.
+[2026-05-12 13:30:25] INFO - Connected to MT5 | Account: 435666202 | Server: Exness-MT5Trial9 | Balance: 57838.67
+[2026-05-12 13:30:25] INFO - SELL signal | EMA Fast: 4699.45 < EMA Slow: 4699.77 | RSI: 40.90 | ATR: 5.72
+[2026-05-12 13:30:25] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 13:30:46] INFO - XAUUSD | Bid: 4694.00 | Ask: 4694.40 | Spread: 4.0 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:30:46] INFO - Latest RSI(9): 36.5 | Signal: HOLD
+[2026-05-12 13:31:25] INFO - SELL signal | EMA Fast: 4699.05 < EMA Slow: 4699.58 | RSI: 38.97 | ATR: 5.88
+[2026-05-12 13:31:25] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 13:31:46] INFO - XAUUSD | Bid: 4692.76 | Ask: 4693.16 | Spread: 4.0 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:31:46] INFO - Latest RSI(9): 35.5 | Signal: HOLD
+[2026-05-12 13:32:25] INFO - SELL signal | EMA Fast: 4699.44 < EMA Slow: 4699.76 | RSI: 40.81 | ATR: 5.94
+[2026-05-12 13:32:25] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 13:32:46] INFO - XAUUSD | Bid: 4694.00 | Ask: 4694.28 | Spread: 2.8 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:32:46] INFO - Latest RSI(9): 37.2 | Signal: HOLD
+[2026-05-12 13:33:25] INFO - SELL signal | EMA Fast: 4699.78 < EMA Slow: 4699.91 | RSI: 42.57 | ATR: 5.94
+[2026-05-12 13:33:25] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 13:33:46] INFO - XAUUSD | Bid: 4695.19 | Ask: 4695.50 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:33:46] INFO - Latest RSI(9): 38.9 | Signal: HOLD
+[2026-05-12 13:34:46] INFO - XAUUSD | Bid: 4695.50 | Ask: 4695.81 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:34:46] INFO - Latest RSI(9): 39.4 | Signal: HOLD
+[2026-05-12 13:35:46] INFO - XAUUSD | Bid: 4693.05 | Ask: 4693.36 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:35:46] INFO - Latest RSI(9): 35.9 | Signal: HOLD
+[2026-05-12 13:36:46] INFO - XAUUSD | Bid: 4696.74 | Ask: 4697.14 | Spread: 4.0 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:36:46] INFO - Latest RSI(9): 44.4 | Signal: HOLD
+[2026-05-12 13:37:46] INFO - XAUUSD | Bid: 4699.11 | Ask: 4699.42 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:37:46] INFO - Latest RSI(9): 48.7 | Signal: HOLD
+[2026-05-12 13:38:46] INFO - XAUUSD | Bid: 4700.16 | Ask: 4700.55 | Spread: 4.0 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:38:46] INFO - Latest RSI(9): 50.4 | Signal: HOLD
+[2026-05-12 13:39:46] INFO - XAUUSD | Bid: 4700.19 | Ask: 4700.47 | Spread: 2.8 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:39:46] INFO - Latest RSI(9): 50.5 | Signal: HOLD
+[2026-05-12 13:40:46] INFO - XAUUSD | Bid: 4700.19 | Ask: 4700.47 | Spread: 2.8 pips | Balance: 57838.67 | Equity: 57838.67
+[2026-05-12 13:40:46] INFO - Latest RSI(9): 50.5 | Signal: HOLD
+[2026-05-12 13:41:26] INFO - BUY signal | EMA Fast: 4700.68 > EMA Slow: 4700.29 | RSI: 54.30 | ATR: 6.16
+[2026-05-12 13:41:26] WARNING - BUY 0.61 XAUUSDm | Filling RETURN not supported (10030), trying next...
+[2026-05-12 13:41:26] INFO - BUY 0.61 XAUUSDm succeeded with filling mode: IOC
+[2026-05-12 13:41:26] INFO - Order placed | BUY 0.61 XAUUSDm @ 4703.968 | SL: 4694.42 | TP: 4723.06 | Ticket: 2734479847
+[2026-05-12 13:41:46] INFO - XAUUSD | Bid: 4702.91 | Ask: 4703.22 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57777.98
+[2026-05-12 13:41:46] INFO - Latest RSI(9): 54.7 | Signal: HOLD
+[2026-05-12 13:42:26] INFO - BUY signal | EMA Fast: 4701.01 > EMA Slow: 4700.45 | RSI: 55.95 | ATR: 6.31
+[2026-05-12 13:42:46] INFO - XAUUSD | Bid: 4705.25 | Ask: 4705.56 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57920.96
+[2026-05-12 13:42:46] INFO - Latest RSI(9): 58.0 | Signal: HOLD
+[2026-05-12 13:43:26] INFO - BUY signal | EMA Fast: 4701.44 > EMA Slow: 4700.64 | RSI: 57.87 | ATR: 6.48
+[2026-05-12 13:43:46] INFO - XAUUSD | Bid: 4707.76 | Ask: 4708.07 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58074.07
+[2026-05-12 13:43:46] INFO - Latest RSI(9): 61.0 | Signal: HOLD
+[2026-05-12 13:44:26] INFO - BUY signal | EMA Fast: 4701.02 > EMA Slow: 4700.45 | RSI: 55.96 | ATR: 6.48
+[2026-05-12 13:44:46] INFO - XAUUSD | Bid: 4704.46 | Ask: 4704.77 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57872.53
+[2026-05-12 13:44:47] INFO - Latest RSI(9): 56.9 | Signal: HOLD
+[2026-05-12 13:45:47] INFO - XAUUSD | Bid: 4706.74 | Ask: 4707.05 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58011.73
+[2026-05-12 13:45:47] INFO - Latest RSI(9): 60.3 | Signal: HOLD
+[2026-05-12 13:46:47] INFO - XAUUSD | Bid: 4710.19 | Ask: 4710.50 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58222.00
+[2026-05-12 13:46:47] INFO - Latest RSI(9): 64.3 | Signal: HOLD
+[2026-05-12 13:47:47] INFO - XAUUSD | Bid: 4708.41 | Ask: 4708.72 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58113.60
+[2026-05-12 13:47:47] INFO - Latest RSI(9): 62.4 | Signal: HOLD
+[2026-05-12 13:48:47] INFO - XAUUSD | Bid: 4707.08 | Ask: 4707.39 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58032.65
+[2026-05-12 13:48:47] INFO - Latest RSI(9): 60.8 | Signal: HOLD
+[2026-05-12 13:49:47] INFO - XAUUSD | Bid: 4706.06 | Ask: 4706.37 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57970.43
+[2026-05-12 13:49:47] INFO - Latest RSI(9): 59.5 | Signal: HOLD
+[2026-05-12 13:50:47] INFO - XAUUSD | Bid: 4707.15 | Ask: 4707.46 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58036.74
+[2026-05-12 13:50:47] INFO - Latest RSI(9): 60.9 | Signal: HOLD
+[2026-05-12 13:51:47] INFO - XAUUSD | Bid: 4710.00 | Ask: 4710.31 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58210.41
+[2026-05-12 13:51:47] INFO - Latest RSI(9): 64.5 | Signal: HOLD
+[2026-05-12 13:52:47] INFO - XAUUSD | Bid: 4709.62 | Ask: 4709.93 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58187.66
+[2026-05-12 13:52:47] INFO - Latest RSI(9): 64.1 | Signal: HOLD
+[2026-05-12 13:53:47] INFO - XAUUSD | Bid: 4708.31 | Ask: 4708.67 | Spread: 3.6 pips | Balance: 57838.67 | Equity: 58107.50
+[2026-05-12 13:53:47] INFO - Latest RSI(9): 62.4 | Signal: HOLD
+[2026-05-12 13:54:47] INFO - XAUUSD | Bid: 4710.19 | Ask: 4710.50 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58222.30
+[2026-05-12 13:54:47] INFO - Latest RSI(9): 64.7 | Signal: HOLD
+[2026-05-12 13:55:47] INFO - XAUUSD | Bid: 4708.11 | Ask: 4708.41 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58095.06
+[2026-05-12 13:55:47] INFO - Latest RSI(9): 60.8 | Signal: HOLD
+[2026-05-12 13:56:47] INFO - XAUUSD | Bid: 4702.42 | Ask: 4702.73 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57748.33
+[2026-05-12 13:56:47] INFO - Latest RSI(9): 50.6 | Signal: HOLD
+[2026-05-12 13:57:47] INFO - XAUUSD | Bid: 4704.74 | Ask: 4705.05 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57889.61
+[2026-05-12 13:57:47] INFO - Latest RSI(9): 54.3 | Signal: HOLD
+[2026-05-12 13:58:47] INFO - XAUUSD | Bid: 4702.95 | Ask: 4703.26 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57780.66
+[2026-05-12 13:58:47] INFO - Latest RSI(9): 51.4 | Signal: HOLD
+[2026-05-12 13:59:47] INFO - XAUUSD | Bid: 4706.06 | Ask: 4706.36 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57970.01
+[2026-05-12 13:59:47] INFO - Latest RSI(9): 56.7 | Signal: HOLD
+[2026-05-12 14:00:47] INFO - XAUUSD | Bid: 4706.47 | Ask: 4706.75 | Spread: 2.8 pips | Balance: 57838.67 | Equity: 57995.44
+[2026-05-12 14:00:47] INFO - Latest RSI(9): 57.2 | Signal: HOLD
+[2026-05-12 14:01:47] INFO - XAUUSD | Bid: 4706.92 | Ask: 4707.23 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 58022.89
+[2026-05-12 14:01:47] INFO - Latest RSI(9): 57.9 | Signal: HOLD
+[2026-05-12 14:02:47] INFO - XAUUSD | Bid: 4705.67 | Ask: 4705.98 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57946.58
+[2026-05-12 14:02:47] INFO - Latest RSI(9): 55.9 | Signal: HOLD
+[2026-05-12 14:03:47] INFO - XAUUSD | Bid: 4700.53 | Ask: 4700.83 | Spread: 3.1 pips | Balance: 57838.67 | Equity: 57632.62
+[2026-05-12 14:03:47] INFO - Latest RSI(9): 47.0 | Signal: HOLD
+[2026-05-12 14:04:47] WARNING - Daily drawdown limit hit: 5.37%. Pausing.
+[2026-05-12 14:05:28] INFO - SELL signal | EMA Fast: 4700.44 < EMA Slow: 4700.70 | RSI: 41.97 | ATR: 7.01
+[2026-05-12 14:05:28] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 14:05:47] WARNING - Daily drawdown limit hit: 5.57%. Pausing.
+[2026-05-12 14:06:47] WARNING - Daily drawdown limit hit: 5.57%. Pausing.
+[2026-05-12 14:07:28] INFO - SELL signal | EMA Fast: 4700.72 < EMA Slow: 4700.83 | RSI: 43.14 | ATR: 7.08
+[2026-05-12 14:07:28] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 14:07:47] WARNING - Daily drawdown limit hit: 5.57%. Pausing.
+[2026-05-12 14:08:47] WARNING - Daily drawdown limit hit: 5.57%. Pausing.
+[2026-05-12 14:09:29] INFO - SELL signal | EMA Fast: 4700.71 < EMA Slow: 4700.82 | RSI: 43.11 | ATR: 7.08
+[2026-05-12 14:09:29] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 14:09:47] WARNING - Daily drawdown limit hit: 5.57%. Pausing.
+[2026-05-12 14:10:29] INFO - SELL signal | EMA Fast: 4699.62 < EMA Slow: 4700.33 | RSI: 43.00 | ATR: 6.79
+[2026-05-12 14:10:29] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 14:10:47] WARNING - Daily drawdown limit hit: 5.57%. Pausing.
+[2026-05-12 14:11:29] INFO - SELL signal | EMA Fast: 4699.73 < EMA Slow: 4700.38 | RSI: 43.52 | ATR: 6.90
+[2026-05-12 14:11:29] INFO - SELL signal suppressed — H4 trend is BULLISH (counter-trend trade blocked).
+[2026-05-12 14:11:47] WARNING - Daily drawdown limit hit: 5.57%. Pausing.
+[2026-05-12 14:12:22] INFO - Bot stopped by user (Ctrl+C).
+[2026-05-12 14:12:22] INFO - Disconnected from MT5.
+[2026-05-12 14:12:22] INFO - Bot shut down complete.
+[2026-05-12 14:12:33] INFO - ============================================================
+[2026-05-12 14:12:33] INFO - XAUUSD Mean Reversion Scalper Starting (M5)...
+[2026-05-12 14:12:33] INFO - ============================================================
+[2026-05-12 14:12:33] INFO - Connected to MT5 | Account: 435666202 | Server: Exness-MT5Trial9 | Balance: 57258.14
+[2026-05-12 14:12:33] INFO - Symbol: XAUUSDm | Timeframe: M5
+[2026-05-12 14:12:33] INFO - SL/TP: 15/25 pips  |  Session: 12.5–17.0 UTC  |  Max spread: 6 pips
+[2026-05-12 14:12:33] INFO - Risk: 1.0% per trade  |  Max open: 2  |  Poll: 60s
+[2026-05-12 14:12:33] INFO - ------------------------------------------------------------
+[2026-05-12 14:12:33] INFO - New day: 2026-05-12 | Starting balance: 57258.14
+[2026-05-12 14:12:33] INFO - XAUUSD | Bid: 4694.12 | Ask: 4694.43 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:12:33] INFO - Latest RSI(9): 38.8 | Signal: HOLD
+[2026-05-12 14:13:29] INFO - Bot stopped by user (Ctrl+C).
+[2026-05-12 14:13:29] INFO - Disconnected from MT5.
+[2026-05-12 14:13:29] INFO - Bot shut down complete.
+[2026-05-12 14:13:45] INFO - Disconnected from MT5.
+[2026-05-12 14:24:02] INFO - ============================================================
+[2026-05-12 14:24:02] INFO - XAUUSD Mean Reversion Scalper Starting (M5)...
+[2026-05-12 14:24:02] INFO - ============================================================
+[2026-05-12 14:24:02] INFO - Connected to MT5 | Account: 435666202 | Server: Exness-MT5Trial9 | Balance: 57258.14
+[2026-05-12 14:24:02] INFO - Symbol: XAUUSDm | Timeframe: M5
+[2026-05-12 14:24:02] INFO - SL/TP: 15/25 pips  |  Session: 12.5–17.0 UTC  |  Max spread: 6 pips
+[2026-05-12 14:24:02] INFO - Risk: 1.0% per trade  |  Max open: 2  |  Poll: 60s
+[2026-05-12 14:24:02] INFO - ------------------------------------------------------------
+[2026-05-12 14:24:02] INFO - New day: 2026-05-12 | Starting balance: 57258.14
+[2026-05-12 14:24:02] INFO - XAUUSD | Bid: 4692.80 | Ask: 4693.10 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:24:02] INFO - Latest RSI(9): 43.0 | Signal: HOLD
+[2026-05-12 14:25:02] INFO - XAUUSD | Bid: 4690.84 | Ask: 4691.15 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:25:02] INFO - Latest RSI(9): 40.2 | Signal: HOLD
+[2026-05-12 14:26:02] INFO - XAUUSD | Bid: 4693.06 | Ask: 4693.36 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:26:02] INFO - Latest RSI(9): 43.8 | Signal: HOLD
+[2026-05-12 14:27:02] INFO - XAUUSD | Bid: 4693.84 | Ask: 4694.15 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:27:02] INFO - Latest RSI(9): 45.1 | Signal: HOLD
+[2026-05-12 14:28:02] INFO - XAUUSD | Bid: 4691.53 | Ask: 4691.84 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:28:02] INFO - Latest RSI(9): 41.3 | Signal: HOLD
+[2026-05-12 14:29:02] INFO - XAUUSD | Bid: 4691.56 | Ask: 4691.87 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:29:02] INFO - Latest RSI(9): 41.3 | Signal: HOLD
+[2026-05-12 14:30:02] INFO - XAUUSD | Bid: 4688.69 | Ask: 4689.00 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:30:02] INFO - Latest RSI(9): 37.4 | Signal: HOLD
+[2026-05-12 14:31:02] INFO - XAUUSD | Bid: 4688.49 | Ask: 4688.80 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:31:03] INFO - Latest RSI(9): 37.2 | Signal: HOLD
+[2026-05-12 14:32:03] INFO - XAUUSD | Bid: 4690.77 | Ask: 4691.08 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:32:03] INFO - Latest RSI(9): 40.1 | Signal: HOLD
+[2026-05-12 14:33:03] INFO - XAUUSD | Bid: 4687.78 | Ask: 4688.09 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:33:03] INFO - Latest RSI(9): 36.4 | Signal: HOLD
+[2026-05-12 14:33:07] INFO - Connected to MT5 | Account: 435666202 | Server: Exness-MT5Trial9 | Balance: 57258.14
+[2026-05-12 14:34:03] INFO - XAUUSD | Bid: 4686.05 | Ask: 4686.36 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:34:03] INFO - Latest RSI(9): 34.5 | Signal: HOLD
+[2026-05-12 14:35:03] INFO - XAUUSD | Bid: 4688.20 | Ask: 4688.51 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:35:03] INFO - Latest RSI(9): 36.8 | Signal: HOLD
+[2026-05-12 14:36:04] INFO - XAUUSD | Bid: 4686.88 | Ask: 4687.15 | Spread: 2.8 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:36:04] INFO - Latest RSI(9): 35.6 | Signal: HOLD
+[2026-05-12 14:37:04] INFO - XAUUSD | Bid: 4690.16 | Ask: 4690.47 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:37:04] INFO - Latest RSI(9): 40.8 | Signal: HOLD
+[2026-05-12 14:38:04] INFO - XAUUSD | Bid: 4694.20 | Ask: 4694.51 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:38:04] INFO - Latest RSI(9): 47.9 | Signal: HOLD
+[2026-05-12 14:39:04] INFO - XAUUSD | Bid: 4695.30 | Ask: 4695.61 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:39:05] INFO - Latest RSI(9): 49.4 | Signal: HOLD
+[2026-05-12 14:40:05] INFO - XAUUSD | Bid: 4699.28 | Ask: 4699.59 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:40:05] INFO - Latest RSI(9): 54.7 | Signal: HOLD
+[2026-05-12 14:41:05] INFO - XAUUSD | Bid: 4699.85 | Ask: 4700.16 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:41:05] INFO - Latest RSI(9): 55.5 | Signal: HOLD
+[2026-05-12 14:42:05] INFO - XAUUSD | Bid: 4696.32 | Ask: 4696.63 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:42:05] INFO - Latest RSI(9): 50.5 | Signal: HOLD
+[2026-05-12 14:43:05] INFO - XAUUSD | Bid: 4699.28 | Ask: 4699.59 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:43:05] INFO - Latest RSI(9): 54.7 | Signal: HOLD
+[2026-05-12 14:44:05] INFO - XAUUSD | Bid: 4701.11 | Ask: 4701.42 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:44:05] INFO - Latest RSI(9): 57.0 | Signal: HOLD
+[2026-05-12 14:45:05] INFO - XAUUSD | Bid: 4700.39 | Ask: 4700.70 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:45:05] INFO - Latest RSI(9): 56.3 | Signal: HOLD
+[2026-05-12 14:46:05] INFO - XAUUSD | Bid: 4699.51 | Ask: 4699.82 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:46:05] INFO - Latest RSI(9): 55.1 | Signal: HOLD
+[2026-05-12 14:47:06] INFO - XAUUSD | Bid: 4694.62 | Ask: 4694.93 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:47:09] INFO - Latest RSI(9): 47.6 | Signal: HOLD
+[2026-05-12 14:48:09] INFO - XAUUSD | Bid: 4694.82 | Ask: 4695.13 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:48:09] INFO - Latest RSI(9): 47.9 | Signal: HOLD
+[2026-05-12 14:49:09] INFO - XAUUSD | Bid: 4690.75 | Ask: 4691.06 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:49:09] INFO - Latest RSI(9): 42.9 | Signal: HOLD
+[2026-05-12 14:50:09] INFO - XAUUSD | Bid: 4691.13 | Ask: 4691.44 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:50:12] INFO - Latest RSI(9): 43.1 | Signal: HOLD
+[2026-05-12 14:51:12] INFO - XAUUSD | Bid: 4691.75 | Ask: 4692.06 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:51:12] INFO - Latest RSI(9): 43.9 | Signal: HOLD
+[2026-05-12 14:52:12] INFO - XAUUSD | Bid: 4689.27 | Ask: 4689.58 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:52:12] INFO - Latest RSI(9): 40.9 | Signal: HOLD
+[2026-05-12 14:53:12] INFO - XAUUSD | Bid: 4690.45 | Ask: 4690.76 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:53:12] INFO - Latest RSI(9): 42.3 | Signal: HOLD
+[2026-05-12 14:54:12] INFO - XAUUSD | Bid: 4692.55 | Ask: 4692.86 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:54:12] INFO - Latest RSI(9): 45.0 | Signal: HOLD
+[2026-05-12 14:55:12] INFO - XAUUSD | Bid: 4688.82 | Ask: 4689.13 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:55:12] INFO - Latest RSI(9): 40.1 | Signal: HOLD
+[2026-05-12 14:56:12] INFO - XAUUSD | Bid: 4689.40 | Ask: 4689.70 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:56:12] INFO - Latest RSI(9): 40.8 | Signal: HOLD
+[2026-05-12 14:57:12] INFO - XAUUSD | Bid: 4687.55 | Ask: 4687.86 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:57:12] INFO - Latest RSI(9): 38.6 | Signal: HOLD
+[2026-05-12 14:58:12] INFO - XAUUSD | Bid: 4682.52 | Ask: 4682.83 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:58:12] INFO - Latest RSI(9): 33.7 | Signal: HOLD
+[2026-05-12 14:59:12] INFO - XAUUSD | Bid: 4678.10 | Ask: 4678.50 | Spread: 4.0 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 14:59:12] INFO - Latest RSI(9): 30.3 | Signal: HOLD
+[2026-05-12 15:00:12] INFO - XAUUSD | Bid: 4677.77 | Ask: 4678.07 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 15:00:12] INFO - Latest RSI(9): 29.9 | Signal: HOLD
+[2026-05-12 15:01:13] INFO - XAUUSD | Bid: 4681.22 | Ask: 4681.53 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 15:01:13] INFO - Latest RSI(9): 34.3 | Signal: HOLD
+[2026-05-12 15:02:14] INFO - XAUUSD | Bid: 4684.30 | Ask: 4684.61 | Spread: 3.1 pips | Balance: 57258.14 | Equity: 57258.14
+[2026-05-12 15:02:14] INFO - Latest RSI(9): 38.7 | Signal: HOLD
+                                                                                                                                                                                                                            [2026-05-29 17:36:35] INFO - ============================================================
+[2026-05-29 17:36:35] INFO - XAUUSD Mean Reversion Scalper Starting (M5)...
+[2026-05-29 17:36:35] INFO - ============================================================
+[2026-05-29 17:36:42] ERROR - MT5 initialize() failed. Error: (-6, 'Terminal: Authorization failed')
+[2026-05-29 17:36:42] ERROR - Failed to connect to MT5. Exiting.
+[2026-06-03 15:27:06] INFO - ============================================================
+[2026-06-03 15:27:06] INFO - XAUUSD SMC Bot Starting...
+[2026-06-03 15:27:06] INFO - ============================================================
+[2026-06-03 15:28:11] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 15:33:51] INFO - ============================================================
+[2026-06-03 15:33:51] INFO - XAUUSD SMC Bot Starting...
+[2026-06-03 15:33:51] INFO - ============================================================
+[2026-06-03 15:33:51] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 15:48:48] INFO - ============================================================
+[2026-06-03 15:48:48] INFO - XAUUSD SMC Bot Starting...
+[2026-06-03 15:48:48] INFO - ============================================================
+[2026-06-03 15:48:48] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 15:50:42] INFO - ============================================================
+[2026-06-03 15:50:42] INFO - XAUUSD SMC Bot Starting...
+[2026-06-03 15:50:42] INFO - ============================================================
+[2026-06-03 15:50:42] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 15:50:42] ERROR - Failed to get symbol info for XAUUSDm. Error: (-4, 'Terminal: Not found')
+[2026-06-03 15:50:42] ERROR - Cannot get symbol info for XAUUSDm. Exiting.
+[2026-06-03 15:50:42] INFO - Disconnected from MT5.
+[2026-06-03 15:50:57] INFO - ============================================================
+[2026-06-03 15:50:57] INFO - XAUUSD SMC Bot Starting...
+[2026-06-03 15:50:57] INFO - ============================================================
+[2026-06-03 15:50:57] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 15:50:57] INFO - Symbol: XAUUSD | Timeframe: H1
+[2026-06-03 15:50:57] INFO - Risk: 1.0% per trade  |  Max open: 2  |  Poll: 300s
+[2026-06-03 15:50:57] INFO - ------------------------------------------------------------
+[2026-06-03 15:50:57] INFO - New day: 2026-06-03 | Starting balance: 500036.23
+[2026-06-03 15:50:58] INFO - XAUUSD | Bid: 4451.44 | Ask: 4451.63 | Spread: 2.0 pips | Balance: 500036.23 | Equity: 500036.23
+[2026-06-03 15:51:00] INFO - NewsFilter: Loaded 6 high-impact USD events for 2026-06-03.
+[2026-06-03 15:51:00] INFO - HTF Bias: BULLISH | Signal: HOLD
+[2026-06-03 15:56:00] INFO - XAUUSD | Bid: 4457.53 | Ask: 4457.73 | Spread: 2.0 pips | Balance: 500036.23 | Equity: 500036.23
+[2026-06-03 15:56:01] INFO - HTF Bias: BULLISH | Signal: HOLD
+[2026-06-03 16:00:51] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 16:01:01] INFO - XAUUSD | Bid: 4457.36 | Ask: 4457.55 | Spread: 2.0 pips | Balance: 500036.23 | Equity: 500036.23
+[2026-06-03 16:01:01] INFO - HTF Bias: BULLISH | Signal: HOLD
+[2026-06-03 16:02:45] INFO - Disconnected from MT5.
+[2026-06-03 16:06:01] INFO - XAUUSD | Bid: 4450.03 | Ask: 4450.23 | Spread: 2.0 pips | Balance: 500036.23 | Equity: 500036.23
+[2026-06-03 16:06:01] INFO - HTF Bias: BULLISH | Signal: HOLD
+[2026-06-03 16:11:01] INFO - XAUUSD | Bid: 4451.34 | Ask: 4451.54 | Spread: 2.0 pips | Balance: 500036.23 | Equity: 500036.23
+[2026-06-03 16:11:01] INFO - HTF Bias: BULLISH | Signal: HOLD
+[2026-06-03 16:13:16] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 16:16:01] INFO - XAUUSD | Bid: 4446.87 | Ask: 4447.07 | Spread: 2.0 pips | Balance: 500036.23 | Equity: 500036.23
+[2026-06-03 16:16:01] INFO - HTF Bias: BULLISH | Signal: HOLD
+[2026-06-03 16:19:18] INFO - Connected to MT5 | Account: 436124034 | Server: Exness-MT5Trial9 | Balance: 500036.23
+[2026-06-03 16:21:01] INFO - XAUUSD | Bid: 4443.83 | Ask: 4444.02 | Spread: 2.0 pips | Balance: 500036.23 | Equity: 500036.23
+[2026-06-03 16:21:01] INFO - HTF Bias: BULLISH | Signal: HOLD
+[2026-06-03 16:22:12] INFO - Disconnected from MT5.
+[2026-06-03 16:22:18] INFO - Bot stopped by user (Ctrl+C).
+[2026-06-03 16:22:18] INFO - Disconnected from MT5.
+[2026-06-03 16:22:18] INFO - Bot shut down complete.

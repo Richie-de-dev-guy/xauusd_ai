@@ -13,11 +13,9 @@ interface BotSettings {
   newyork_session_end: number
   max_daily_drawdown_percent: number
   news_blackout_minutes: number
-  min_atr_filter: number
-  ema_fast_period: number
-  ema_slow_period: number
-  rsi_period: number
-  atr_period: number
+  // SMC Specific
+  lookback_period: number
+  fvg_min_size: number
 }
 
 export default function SettingsPage() {
@@ -134,7 +132,6 @@ export default function SettingsPage() {
                     {(formData.risk_percent ?? settings.risk_percent).toFixed(1)}%
                   </span>
                 </div>
-                <p className="text-[11px] text-zinc-600 mt-1">Risk amount per trade (default: 1.0%)</p>
               </div>
 
               <div>
@@ -155,7 +152,39 @@ export default function SettingsPage() {
                     {(formData.max_daily_drawdown_percent ?? settings.max_daily_drawdown_percent).toFixed(1)}%
                   </span>
                 </div>
-                <p className="text-[11px] text-zinc-600 mt-1">Stop trading after this daily loss (default: 5%)</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* SMC Strategy Parameters */}
+        <Card className="bg-zinc-900 border-zinc-800">
+          <CardHeader>
+            <CardTitle className="text-sm font-medium text-zinc-400 uppercase tracking-wider">SMC Parameters</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-2">Lookback Period (Bars)</label>
+                <input
+                  type="number"
+                  min="20"
+                  max="500"
+                  value={formData.lookback_period ?? settings.lookback_period}
+                  onChange={(e) => handleChange("lookback_period", parseInt(e.target.value))}
+                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
+                />
+              </div>
+              <div>
+                <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-2">Min FVG Size (Points)</label>
+                <input
+                  type="number"
+                  min="0.1"
+                  step="0.1"
+                  value={formData.fvg_min_size ?? settings.fvg_min_size}
+                  onChange={(e) => handleChange("fvg_min_size", parseFloat(e.target.value))}
+                  className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
+                />
               </div>
             </div>
           </CardContent>
@@ -171,138 +200,42 @@ export default function SettingsPage() {
               <div className="space-y-4">
                 <h3 className="text-sm font-semibold text-zinc-300">London Session</h3>
                 <div className="flex items-center gap-2">
-                  <div className="flex-1">
-                    <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-1">Start (Hour)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="23"
-                      value={formData.london_session_start ?? settings.london_session_start}
-                      onChange={(e) => handleChange("london_session_start", parseInt(e.target.value))}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
-                    />
-                  </div>
-                  <span className="text-zinc-500 mt-6">→</span>
-                  <div className="flex-1">
-                    <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-1">End (Hour)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="23"
-                      value={formData.london_session_end ?? settings.london_session_end}
-                      onChange={(e) => handleChange("london_session_end", parseInt(e.target.value))}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
-                    />
-                  </div>
+                  <input
+                    type="number" min="0" max="23"
+                    value={formData.london_session_start ?? settings.london_session_start}
+                    onChange={(e) => handleChange("london_session_start", parseInt(e.target.value))}
+                    className="flex-1 bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm"
+                  />
+                  <span className="text-zinc-500">to</span>
+                  <input
+                    type="number" min="0" max="23"
+                    value={formData.london_session_end ?? settings.london_session_end}
+                    onChange={(e) => handleChange("london_session_end", parseInt(e.target.value))}
+                    className="flex-1 bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm"
+                  />
                 </div>
               </div>
-
               <div className="space-y-4">
                 <h3 className="text-sm font-semibold text-zinc-300">New York Session</h3>
                 <div className="flex items-center gap-2">
-                  <div className="flex-1">
-                    <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-1">Start (Hour)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="23"
-                      value={formData.newyork_session_start ?? settings.newyork_session_start}
-                      onChange={(e) => handleChange("newyork_session_start", parseInt(e.target.value))}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
-                    />
-                  </div>
-                  <span className="text-zinc-500 mt-6">→</span>
-                  <div className="flex-1">
-                    <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-1">End (Hour)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="23"
-                      value={formData.newyork_session_end ?? settings.newyork_session_end}
-                      onChange={(e) => handleChange("newyork_session_end", parseInt(e.target.value))}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* News Filter */}
-        <Card className="bg-zinc-900 border-zinc-800">
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-zinc-400 uppercase tracking-wider">News Filter</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div>
-              <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-2">
-                News Blackout Window (Minutes)
-              </label>
-              <div className="flex items-center gap-3">
-                <input
-                  type="number"
-                  min="0"
-                  max="120"
-                  step="5"
-                  value={formData.news_blackout_minutes ?? settings.news_blackout_minutes}
-                  onChange={(e) => handleChange("news_blackout_minutes", parseInt(e.target.value))}
-                  className="flex-1 bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
-                />
-                <span className="text-sm font-semibold text-blue-400 w-20">
-                  {(formData.news_blackout_minutes ?? settings.news_blackout_minutes)} min
-                </span>
-              </div>
-              <p className="text-[11px] text-zinc-600 mt-1">Stop trading before high-impact news events</p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Technical Indicators */}
-        <Card className="bg-zinc-900 border-zinc-800">
-          <CardHeader>
-            <CardTitle className="text-sm font-medium text-zinc-400 uppercase tracking-wider">Technical Indicators</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                { label: "EMA Fast Period", key: "ema_fast_period" as const, min: 5, max: 50 },
-                { label: "EMA Slow Period", key: "ema_slow_period" as const, min: 20, max: 200 },
-                { label: "RSI Period", key: "rsi_period" as const, min: 5, max: 30 },
-                { label: "ATR Period", key: "atr_period" as const, min: 5, max: 30 },
-                { label: "Min ATR Filter", key: "min_atr_filter" as const, min: 0.1, max: 10, step: 0.1 },
-              ].map(({ label, key, min, max, step = 1 }) => (
-                <div key={key}>
-                  <label className="text-xs text-zinc-500 uppercase tracking-wide block mb-2">{label}</label>
                   <input
-                    type="number"
-                    min={min}
-                    max={max}
-                    step={step}
-                    value={formData[key] ?? settings[key]}
-                    onChange={(e) => handleChange(key, parseFloat(e.target.value))}
-                    className="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-zinc-500"
+                    type="number" min="0" max="23"
+                    value={formData.newyork_session_start ?? settings.newyork_session_start}
+                    onChange={(e) => handleChange("newyork_session_start", parseInt(e.target.value))}
+                    className="flex-1 bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm"
+                  />
+                  <span className="text-zinc-500">to</span>
+                  <input
+                    type="number" min="0" max="23"
+                    value={formData.newyork_session_end ?? settings.newyork_session_end}
+                    onChange={(e) => handleChange("newyork_session_end", parseInt(e.target.value))}
+                    className="flex-1 bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-white text-sm"
                   />
                 </div>
-              ))}
+              </div>
             </div>
           </CardContent>
         </Card>
-
-        {/* Messages */}
-        {error && (
-          <div className="flex gap-2 items-start text-xs text-rose-400 bg-rose-950/40 rounded px-4 py-3">
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            {error}
-          </div>
-        )}
-
-        {success && (
-          <div className="flex gap-2 items-start text-xs text-emerald-400 bg-emerald-950/40 rounded px-4 py-3">
-            <CheckCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            Settings saved successfully
-          </div>
-        )}
 
         {/* Save Button */}
         <Button
@@ -313,12 +246,6 @@ export default function SettingsPage() {
           <Save className="w-4 h-4" />
           {saving ? "Saving..." : "Save Settings"}
         </Button>
-
-        <div className="bg-amber-950/30 border border-amber-700/30 rounded-lg p-4">
-          <p className="text-xs text-amber-400">
-            Bot changes take effect on the next strategy cycle (within 5 seconds). Changes are applied in real-time but won&apos;t affect active positions.
-          </p>
-        </div>
       </main>
     </div>
   )

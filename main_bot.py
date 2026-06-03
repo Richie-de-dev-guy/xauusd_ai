@@ -1,10 +1,8 @@
 """
-XAUUSD Trading Bot — Mean Reversion Scalper (M5)
+XAUUSD Trading Bot — Smart Money Concepts (SMC)
 =================================================
-Single-strategy bot. Polls every 60s. Trades only during NY-overlap hours.
-Targets the snap-back after Gold overextends — see strategy_mean_reversion.py.
-
-Usage: python main_bot.py
+Single-strategy bot. Polls every 60s. Trades during London/NY sessions.
+Implements BOS, CHoCH, Order Blocks, and Fair Value Gaps.
 """
 
 import time
@@ -13,7 +11,7 @@ from datetime import date
 
 import config
 from mt5_connector import MT5Connector
-from strategy_mean_reversion import MeanReversionScalper, PIP_SIZE
+from strategy import SMCStrategy, PIP_SIZE
 from news_filter import NewsFilter
 from logger import setup_logger, log_trade
 
@@ -52,7 +50,7 @@ def check_closed_positions(connector, tracked_tickets):
 
 def main():
     logger.info("=" * 60)
-    logger.info("XAUUSD Mean Reversion Scalper Starting (M5)...")
+    logger.info("XAUUSD SMC Bot Starting...")
     logger.info("=" * 60)
 
     connector = MT5Connector(
@@ -66,17 +64,13 @@ def main():
     news_filter = NewsFilter(window_minutes=config.NEWS_FILTER_WINDOW_MINUTES) \
         if config.NEWS_FILTER_ENABLED else None
 
-    strategy = MeanReversionScalper(
-        rsi_period=config.SCALPER_RSI_PERIOD,
-        overbought_extreme=config.SCALPER_RSI_OB_EXTREME,
-        oversold_extreme=config.SCALPER_RSI_OS_EXTREME,
-        neutral_upper=config.SCALPER_RSI_NEUTRAL_UPPER,
-        neutral_lower=config.SCALPER_RSI_NEUTRAL_LOWER,
-        extreme_lookback=config.SCALPER_EXTREME_LOOKBACK,
+    strategy = SMCStrategy(
+        ob_lookback=20,
+        fvg_min_size=0.5,
+        session_start_utc=7.0, # London open
+        session_end_utc=21.0, # NY close
         sl_pips=config.SCALPER_SL_PIPS,
         tp_pips=config.SCALPER_TP_PIPS,
-        session_start_utc=config.SCALPER_SESSION_START_UTC,
-        session_end_utc=config.SCALPER_SESSION_END_UTC,
         max_spread_pips=config.SCALPER_MAX_SPREAD_PIPS,
     )
 
@@ -87,11 +81,6 @@ def main():
         sys.exit(1)
 
     logger.info(f"Symbol: {config.SYMBOL} | Timeframe: {config.TIMEFRAME}")
-    logger.info(f"RSI({strategy.rsi_period}) extremes {strategy.oversold_extreme}/{strategy.overbought_extreme} "
-                f"→ neutral {strategy.neutral_lower}/{strategy.neutral_upper}")
-    logger.info(f"SL/TP: {strategy.sl_pips}/{strategy.tp_pips} pips  |  "
-                f"Session: {strategy.session_start_utc:.1f}–{strategy.session_end_utc:.1f} UTC  |  "
-                f"Max spread: {strategy.max_spread_pips} pips")
     logger.info(f"Risk: {config.RISK_PERCENT_PER_TRADE}% per trade  |  "
                 f"Max open: {config.MAX_OPEN_TRADES}  |  Poll: {config.CHECK_INTERVAL_SECONDS}s")
     logger.info("-" * 60)
@@ -133,13 +122,15 @@ def main():
 
                 # ---- Session gate (live clock) ----
                 if not strategy.is_tradeable_session_now():
-                    logger.info("Outside NY-overlap session. Waiting.")
+                    logger.info("Outside London/NY session. Waiting.")
                     time.sleep(config.CHECK_INTERVAL_SECONDS)
                     continue
 
                 # ---- Market data ----
                 df = connector.get_rates(config.SYMBOL, config.TIMEFRAME, num_bars=config.NUM_BARS)
-                if df is None or len(df) < strategy.rsi_period + strategy.extreme_lookback + 5:
+                df_h4 = connector.get_rates(config.SYMBOL, "H4", num_bars=50)
+                
+                if df is None or len(df) < 50:
                     logger.warning("Not enough data. Waiting.")
                     time.sleep(config.CHECK_INTERVAL_SECONDS)
                     continue
@@ -164,7 +155,7 @@ def main():
                     time.sleep(config.CHECK_INTERVAL_SECONDS)
                     continue
 
-                # ---- News filter (off by default for this strategy) ----
+                # ---- News filter ----
                 if news_filter and news_filter.is_blocked():
                     logger.info("News filter active — skipping cycle.")
                     time.sleep(config.CHECK_INTERVAL_SECONDS)
@@ -178,9 +169,10 @@ def main():
 
                 # ---- Generate signal ----
                 df_ind = strategy.add_indicators(df)
-                signal = strategy.signal_at(df_ind, len(df_ind) - 1)
-                latest_rsi = df_ind["rsi"].iloc[-1]
-                logger.info(f"Latest RSI({strategy.rsi_period}): {latest_rsi:.1f} | Signal: {signal}")
+                htf_bias = strategy.get_htf_bias(df_h4)
+                signal = strategy.signal_at(df_ind, len(df_ind) - 1, htf_bias=htf_bias)
+                
+                logger.info(f"HTF Bias: {htf_bias} | Signal: {signal}")
 
                 if signal == "HOLD":
                     time.sleep(config.CHECK_INTERVAL_SECONDS)
@@ -196,7 +188,7 @@ def main():
                 # ---- Place trade ----
                 spread = ask - bid
                 entry_price = ask if signal == "BUY" else bid
-                sl, tp = strategy.calculate_sl_tp(signal, entry_price, spread=spread)
+                sl, tp = strategy.calculate_sl_tp(signal, entry_price, df_ind, rr_ratio=3.0, spread=spread)
                 sl_distance = abs(entry_price - sl)
 
                 volume = strategy.calculate_position_size(
@@ -211,7 +203,7 @@ def main():
 
                 result = connector.open_trade(
                     symbol=config.SYMBOL, order_type=signal, volume=volume, price=entry_price,
-                    sl=sl, tp=tp, magic=config.MAGIC_NUMBER, comment="XAUUSD_Scalper",
+                    sl=sl, tp=tp, magic=config.MAGIC_NUMBER, comment="XAUUSD_SMC",
                 )
 
                 if result:
